@@ -21,6 +21,10 @@ def _embeddings() -> OpenAIEmbeddings:
         base_url=settings.qwen_base_url,
         model=settings.qwen_embedding_model,
         dimensions=settings.embedding_dimensions,
+        # 关闭 tiktoken 分词路径：该路径会把整数 token 数组作为 input 发送，
+        # OpenAI 官方接口接受，但 DashScope/Qwen 兼容模式只接受字符串数组（400）。
+        # 本系统 chunk 长度远小于模型上下文上限，直接发送原始文本即可。
+        check_embedding_ctx_length=False,
     )
 
 
